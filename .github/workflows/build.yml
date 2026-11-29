@@ -42,9 +42,10 @@ jobs:
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/nutka.jks"
             echo "NUTKA_KEYSTORE_PATH=$RUNNER_TEMP/nutka.jks" >> "$GITHUB_ENV"
+            echo "SIGNED=1" >> "$GITHUB_ENV"
             echo "Używam klucza z sekretów."
           else
-            echo "Brak sekretu KEYSTORE_BASE64 – APK zostanie podpisany kluczem debug."
+            echo "::warning::Brak sekretu KEYSTORE_BASE64 – APK testowy z kluczem debug, bez publikacji w Releases."
           fi
 
       - name: Budowanie
@@ -70,6 +71,7 @@ jobs:
           path: out/*.apk
 
       - name: Wydanie (Releases)
+        if: env.SIGNED == '1'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}

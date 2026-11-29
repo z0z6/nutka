@@ -36,7 +36,7 @@ YouTube regularnie zmienia stronę. **Ustawienia → Aktualizuj silnik teraz** p
    - starsze telefony 32-bitowe: `Nutka-…-armeabi-v7a.apk`
 
 **Opcjonalnie – stały klucz podpisu** (żeby nowe wersje instalowały się jako aktualizacja):
-wygeneruj klucz `keytool -genkeypair -v -keystore nutka.jks -alias nutka -keyalg RSA -keysize 2048 -validity 10000`
+wygeneruj klucz `keytool -genkeypair -v -keystore nutka.jks -alias nutka -keyalg RSA -keysize 4096 -validity 10000`
 i dodaj sekrety repozytorium: `KEYSTORE_BASE64` (wynik `base64 -w0 nutka.jks`), `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
 Bez nich APK jest podpisany kluczem debug – działa, ale przy aktualizacji może być trzeba odinstalować starą wersję.
 
