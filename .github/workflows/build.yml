@@ -75,5 +75,5 @@ jobs:
           tag_name: v1.0.${{ github.run_number }}
           name: Nutka 1.0.${{ github.run_number }}
           body: |
-            Większość telefonów: plik **arm64-v8a**. Starsze/tańsze telefony 32-bitowe: **armeabi-v7a**. Emulatory: x86_64.
+            Pasuje do każdego telefonu: **universal** (największy plik). Mniejsze pliki: większość telefonów **arm64-v8a**, starsze telefony 32-bitowe **armeabi-v7a**. Emulatory: x86_64.
           files: out/*.apk
