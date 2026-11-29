@@ -19,7 +19,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.launch
 
 /**
@@ -44,7 +43,7 @@ class DownloadService : Service() {
 
         if (watcher == null) {
             watcher = scope.launch {
-                Downloads.tasks.conflate().collect { list ->
+                Downloads.tasks.collect { list ->
                     if (list.none { it.isActive }) {
                         finish(list)
                     } else {
