@@ -55,6 +55,9 @@ jobs:
           NUTKA_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: gradle :app:assembleRelease --stacktrace --no-daemon
 
+      - name: Testy (weryfikacja podpisu yt-dlp)
+        run: gradle :app:testReleaseUnitTest --stacktrace --no-daemon
+
       - name: Nazwy plików
         run: |
           mkdir -p out

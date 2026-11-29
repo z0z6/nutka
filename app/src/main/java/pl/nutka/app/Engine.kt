@@ -70,17 +70,19 @@ object Engine {
         runCatching { update(context) }
     }
 
-    /** Aktualizuje yt-dlp do najnowszej wersji. Zwraca komunikat dla użytkownika. */
+    /**
+     * Aktualizuje yt-dlp do najnowszej wersji. Zwraca komunikat dla użytkownika.
+     * Nowa wersja jest instalowana tylko z ważnym podpisem autorów yt-dlp (patrz [YtDlpUpdater]).
+     */
     suspend fun update(context: Context): String = withContext(Dispatchers.IO) {
         ensureInit(context)
         useLock.withLock {
             try {
-                val status = YoutubeDL.getInstance().updateYoutubeDL(context.applicationContext)
+                val status = YtDlpUpdater.update(context.applicationContext)
                 Prefs(context).lastEngineUpdateCheck = System.currentTimeMillis()
-                when (status?.name) {
-                    "DONE" -> "Zaktualizowano silnik do wersji ${version(context)}"
-                    "ALREADY_UP_TO_DATE" -> "Masz już najnowszą wersję silnika"
-                    else -> "Sprawdzono aktualizacje"
+                when (status) {
+                    YtDlpUpdater.Status.DONE -> "Zaktualizowano silnik do wersji ${version(context)} (podpis sprawdzony)"
+                    YtDlpUpdater.Status.ALREADY_UP_TO_DATE -> "Masz już najnowszą wersję silnika"
                 }
             } catch (e: Throwable) {
                 "Nie udało się zaktualizować: ${e.message?.lineSequence()?.firstOrNull() ?: e.javaClass.simpleName}"

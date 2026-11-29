@@ -26,6 +26,9 @@ Postęp widać w powiadomieniu i w zakładce **Pobrane** (anulowanie, ponawianie
 
 YouTube regularnie zmienia stronę. **Ustawienia → Aktualizuj silnik teraz** pobiera najnowsze yt-dlp
 (domyślnie dzieje się to automatycznie raz dziennie) – nie trzeba instalować nowej wersji aplikacji.
+Nowe yt-dlp jest instalowane tylko wtedy, gdy jego skrót SHA-256 jest na liście `SHA2-256SUMS` z ważnym
+podpisem autorów yt-dlp (klucz RSA-4096 `AC0CBBE6848D6A873464AF4E57CF65933B5A7581`, wbudowany w aplikację),
+więc podmiana pliku po drodze – nawet przy sfałszowanym certyfikacie HTTPS – nie przejdzie.
 
 ## Budowanie APK (GitHub Actions)
 
@@ -50,6 +53,7 @@ app/src/main/java/pl/nutka/app/
   Downloads.kt         – kolejka pobrań + historia
   DownloadService.kt   – usługa w tle z powiadomieniem postępu
   Engine.kt            – yt-dlp: wyszukiwanie, pobieranie, konwersja, aktualizacja
+  YtDlpUpdater.kt      – aktualizacja yt-dlp z weryfikacją podpisu (YtDlpSignature.kt)
   Storage.kt           – zapis do Muzyka/<folder> (MediaStore) lub folderu wybranego przez użytkownika
   ui/                  – ekrany Compose: Szukaj, YouTube (WebView), Pobrane, Ustawienia
 ```
