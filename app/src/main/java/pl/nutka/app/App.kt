@@ -14,12 +14,20 @@ class App : Application() {
         DownloadService.createChannels(this)
         History.load(this)
         Downloads.init(this)
+        AdBlock.init(this)
         // Rozgrzewka silnika w tle (rozpakowanie Pythona przy pierwszym uruchomieniu)
         // i ewentualna codzienna aktualizacja yt-dlp.
         appScope.launch {
             runCatching {
                 Engine.ensureInit(this@App)
                 Engine.autoUpdateIfDue(this@App)
+            }
+        }
+        // Bloker reklam: wczytanie zapisanych list filtrów i ich codzienna aktualizacja w tle.
+        appScope.launch {
+            runCatching {
+                AdBlock.loadLists(this@App)
+                AdBlock.autoUpdateIfDue(this@App)
             }
         }
     }

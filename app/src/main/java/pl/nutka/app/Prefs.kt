@@ -44,6 +44,15 @@ class Prefs(context: Context) {
         get() = sp.getLong(K_LAST_UPD, 0L)
         set(v) = sp.edit().putLong(K_LAST_UPD, v).apply()
 
+    /** Wbudowany bloker reklam w zakładce YouTube (domyślnie włączony). */
+    var adBlockEnabled: Boolean
+        get() = sp.getBoolean(K_ADBLOCK, true)
+        set(v) = sp.edit().putBoolean(K_ADBLOCK, v).apply()
+
+    var lastAdListUpdate: Long
+        get() = sp.getLong(K_ADLIST_UPD, 0L)
+        set(v) = sp.edit().putLong(K_ADLIST_UPD, v).apply()
+
     var historyJson: String
         get() = sp.getString(K_HISTORY, null) ?: "[]"
         set(v) = sp.edit().putString(K_HISTORY, v).apply()
@@ -58,5 +67,7 @@ class Prefs(context: Context) {
         private const val K_AUTO_UPD = "auto_update_engine"
         private const val K_LAST_UPD = "last_engine_update"
         private const val K_HISTORY = "history"
+        private const val K_ADBLOCK = "adblock_enabled"
+        private const val K_ADLIST_UPD = "adblock_last_list_update"
     }
 }
