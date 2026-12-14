@@ -13,6 +13,20 @@ nie wymaga klucza API ani logowania.
 | **Zakładka „YouTube” w Nutce** | wbudowana przeglądarka m.youtube.com – otwórz film i naciśnij **Pobierz**. |
 | **Zakładka „Szukaj”** | wpisz „wykonawca – tytuł” i wybierz wynik, wklej link(i) albo wklej **listę utworów (jeden w linii)** → *Pobierz listę* pobierze pierwszy wynik dla każdej linii. |
 
+## Bez reklam
+
+Zakładka **YouTube** ma wbudowany bloker reklam – włączony od razu, bez żadnej konfiguracji:
+
+- **reklamy przed filmem i w trakcie** są usuwane z danych odtwarzacza, zanim się załadują;
+  jeśli któraś mimo to się pojawi, Nutka ją wycisza, przewija do końca i klika „Pomiń”,
+- **banery i promowane pozycje** na stronie głównej, w wynikach wyszukiwania i w proponowanych są ukrywane,
+- **połączenia z serwerami reklam** (DoubleClick, AdSense, IMA i setki innych) są odcinane,
+- **listy filtrów** (EasyList, lista Petera Lowe'a, Polskie Filtry) aktualizują się same w tle raz dziennie.
+  Domen YouTube nie da się zablokować żadną listą, więc błąd na liście nie zepsuje odtwarzania.
+
+Wyłączysz go w **Ustawienia → Blokowanie reklam** (tam też licznik zablokowanych połączeń i ręczna aktualizacja list).
+Pobierane pliki audio nigdy nie zawierają reklam – yt-dlp pobiera sam utwór.
+
 Postęp widać w powiadomieniu i w zakładce **Pobrane** (anulowanie, ponawianie, historia).
 
 ## Folder i format
@@ -55,6 +69,9 @@ app/src/main/java/pl/nutka/app/
   Engine.kt            – yt-dlp: wyszukiwanie, pobieranie, konwersja, aktualizacja
   YtDlpUpdater.kt      – aktualizacja yt-dlp z weryfikacją podpisu (YtDlpSignature.kt)
   Storage.kt           – zapis do Muzyka/<folder> (MediaStore) lub folderu wybranego przez użytkownika
+  AdBlock.kt           – bloker reklam w zakładce YouTube: filtr sieciowy, wstrzykiwanie skryptu, listy filtrów
+  AdBlockRules.kt      – reguły blokowania i parser list filtrów (testy: AdBlockRulesTest.kt)
+app/src/main/assets/adblock.js – skrypt na stronie YouTube: usuwa reklamy z danych, ukrywa banery, pomija reklamy
   ui/                  – ekrany Compose: Szukaj, YouTube (WebView), Pobrane, Ustawienia
 ```
 

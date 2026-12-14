@@ -39,7 +39,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import pl.nutka.app.AdBlock
 import pl.nutka.app.AudioFormat
 import pl.nutka.app.Engine
 import pl.nutka.app.Prefs
@@ -60,6 +62,11 @@ fun SettingsScreen() {
     var engineVersion by remember { mutableStateOf<String?>(null) }
     var updating by remember { mutableStateOf(false) }
     var updateMessage by remember { mutableStateOf<String?>(null) }
+    val adBlockEnabled by AdBlock.enabledFlow.collectAsStateWithLifecycle()
+    val adListSize by AdBlock.listSize.collectAsStateWithLifecycle()
+    val adBlocked by AdBlock.blockedCount.collectAsStateWithLifecycle()
+    var adUpdating by remember { mutableStateOf(false) }
+    var adMessage by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) { engineVersion = Engine.version(context) }
 
@@ -142,6 +149,33 @@ fun SettingsScreen() {
             checked = embedCover,
             onChange = { embedCover = it; prefs.embedCover = it },
         )
+
+        SectionTitle("Blokowanie reklam")
+        SwitchRow(
+            title = "Blokuj reklamy w zakładce YouTube",
+            subtitle = "Usuwa reklamy przed filmem i w jego trakcie, banery oraz promowane pozycje na liście. " +
+                "Reklama, która mimo to się pojawi, jest wyciszana i pomijana automatycznie.",
+            checked = adBlockEnabled,
+            onChange = { AdBlock.setEnabled(context, it) },
+        )
+        if (adBlockEnabled) {
+            Hint(
+                "Listy filtrów: " + (if (adListSize > 0) "$adListSize domen reklamowych" else "wbudowane (pełne pobiorą się automatycznie)") +
+                    " – aktualizowane same raz dziennie.\nZablokowane połączenia od uruchomienia: $adBlocked"
+            )
+            OutlinedButton(
+                enabled = !adUpdating,
+                onClick = {
+                    adUpdating = true
+                    adMessage = null
+                    scope.launch {
+                        adMessage = AdBlock.updateNow(context)
+                        adUpdating = false
+                    }
+                },
+            ) { Text(if (adUpdating) "Aktualizuję listy…" else "Aktualizuj listy filtrów teraz") }
+            adMessage?.let { Hint(it) }
+        }
 
         SectionTitle("Silnik pobierania (yt-dlp)")
         Text("Wersja: " + (engineVersion ?: "wbudowana w aplikację"))
